@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI启蒙家 01 · AI五感探险学院</title>
+    <link rel="stylesheet" href="styles.css?v=42">
+  </head>
+  <body>
+    <div class="app" id="app">
+      <section class="screen language-screen active" data-screen="language">
+        <img class="scene-bg" src="assets/clean-bg.png" alt="">
+        <div class="scene-sign" id="languageSceneSign">AI学院</div>
+        <img class="hero-mascot language-mascot" src="assets/robot-mascot.png" alt="">
+        <div class="language-card">
+          <h1>AI启蒙家 01</h1>
+          <p id="languagePrompt">请选择语言 / Choose Language / Pilih Bahasa</p>
+          <div class="language-buttons">
+            <button class="language-option" data-lang="zh">
+              <strong>简体中文</strong>
+              <span>Chinese</span>
+            </button>
+            <button class="language-option" data-lang="en">
+              <strong>English</strong>
+              <span>英文</span>
+            </button>
+            <button class="language-option" data-lang="ms">
+              <strong>Melayu</strong>
+              <span>马来西亚文</span>
+            </button>
+          </div>
+          <div class="countdown-bar">
+            <span id="languageCountdown">10 秒后默认使用简体中文</span>
+            <div><i id="countdownFill"></i></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen home-screen" data-screen="home">
+        <img class="scene-bg" src="assets/clean-bg.png" alt="">
+        <div class="scene-sign" id="homeSceneSign">AI学院</div>
+        <div class="hero-title">
+          <div class="hero-crown">★</div>
+          <h1 id="heroMainTitle">AI启蒙家 01</h1>
+          <h2 id="heroSubTitle">AI五感探险学院</h2>
+          <p id="heroTagline">眼、耳、口、手、脑：认识AI、发现AI、善用AI！</p>
+        </div>
+        <img class="hero-mascot" src="assets/robot-mascot.png" alt="">
+        <div class="top-actions">
+          <button class="icon-button" data-open="notice" aria-label="公告">📣</button>
+          <button class="icon-button" data-open="settings" aria-label="设置">⚙</button>
+          <button class="icon-button" data-open="achievements" aria-label="成就">🏆</button>
+        </div>
+        <div class="home-panel">
+          <button class="primary-button" id="startGame">▶ 开始游戏</button>
+          <button class="secondary-button" id="guideButton" data-open="guide">📖 游戏说明</button>
+          <button class="teacher-button" id="teacherEntry">👩‍🏫 老师模式</button>
+        </div>
+      </section>
+
+      <section class="screen map-screen" data-screen="map">
+        <img class="scene-bg soft" src="assets/clean-bg.png" alt="">
+        <header class="game-header">
+          <button class="round-back" data-screen-target="home" aria-label="返回">←</button>
+          <div class="title-stack">
+            <h2 id="mapTitle">AI启蒙家 · 章节地图</h2>
+            <span id="mapSubtitle">探索 AI 世界，开启智慧冒险之旅！</span>
+          </div>
+          <div class="score-strip">
+            <div class="pill"><strong>Lv.1</strong><span id="levelProgress">0/12</span></div>
+            <div class="pill"><strong id="stageLabel">关卡</strong><span id="clearCount">0/12</span></div>
+            <div class="pill star-pill"><strong>★</strong><span id="totalStars">0</span></div>
+          </div>
+          <div class="top-menu" id="topMenu">
+            <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="topMenuPanel">☰ 选单</button>
+            <nav class="top-menu-panel" id="topMenuPanel" aria-label="地图功能选单">
+              <button id="bagButton" data-open="bag">🎒 我的背包</button>
+              <button id="atlasButton" data-open="atlas">📖 知识图鉴</button>
+              <button id="achievementsButton" data-open="achievements">🏆 成就</button>
+              <button id="battleButton" data-open="battle">⚔ AI怪物</button>
+              <button id="shopButton" data-open="shop">🏪 商店</button>
+              <button id="settingsButton" data-open="settings">⚙ 设置</button>
+            </nav>
+          </div>
+        </header>
+
+        <main class="map-layout">
+          <div class="island-board">
+            <svg class="map-route" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true">
+              <path class="route-shadow" d="M105 145 C245 55 442 58 638 104 C810 145 910 244 846 348 C748 508 416 486 176 428 C42 396 36 237 105 145" />
+              <path class="route-main" d="M105 145 C245 55 442 58 638 104 C810 145 910 244 846 348 C748 508 416 486 176 428 C42 396 36 237 105 145" />
+              <path class="route-inner" d="M118 150 C174 270 311 292 520 263 C663 244 785 261 846 348" />
+              <path class="route-dots" d="M105 145 C245 55 442 58 638 104 C810 145 910 244 846 348 C748 508 416 486 176 428 C42 396 36 237 105 145" />
+            </svg>
+            <div class="level-grid" id="levelGrid"></div>
+            <button class="map-character-card" id="mapRobotCard" type="button" data-open="robot">
+              <img class="map-mascot" id="mapRobot" src="assets/robot-mascot.png" alt="">
+              <span class="character-card-label" id="robotEquipSummary">装备 0/12</span>
+              <span class="character-card-hint">Tap</span>
+              <span class="robot-wearable-layers" id="robotEquipmentLayer" aria-hidden="true"></span>
+            </button>
+          </div>
+          <aside class="info-panel" id="levelInfo">
+            <div class="ribbon">关卡资讯</div>
+            <h3>欢迎来到AI学院！</h3>
+            <p>选择一个章节开始你的 AI 学习冒险吧。</p>
+            <div class="task-card">
+              <strong>任务目标</strong>
+              <ul>
+                <li>学习 AI 基础知识</li>
+                <li>完成趣味小任务</li>
+                <li>收集星星，解锁新章节</li>
+              </ul>
+            </div>
+          </aside>
+        </main>
+
+      </section>
+
+      <section class="screen level-screen" data-screen="level">
+        <header class="game-header compact">
+          <button class="round-back" data-screen-target="map" aria-label="返回地图">←</button>
+          <div class="title-stack">
+            <h2 id="playTitle">第1关 · AI是什么？</h2>
+            <span id="playSubtitle">帮助小机器人完成 AI 学院入学问答</span>
+          </div>
+          <div class="score-strip">
+            <div class="pill star-pill"><strong>★</strong><span id="runStars">0</span></div>
+            <div class="pill"><strong id="questionLabel">题目</strong><span id="questionIndex">1/5</span></div>
+          </div>
+        </header>
+
+        <main class="play-layout">
+          <section class="question-card">
+            <div class="speech-row">
+              <div class="mini-robot">AI</div>
+              <div class="question-prompt">
+                <span class="challenge-type" id="challengeType"></span>
+                <div class="speech-bubble" id="questionText"></div>
+              </div>
+            </div>
+            <div class="interaction-area" id="interactionArea"></div>
+            <div class="answer-grid" id="answerGrid"></div>
+            <div class="feedback" id="feedback"></div>
+            <div class="play-actions">
+              <button class="secondary-button small" id="hintButton">💡 提示</button>
+              <button class="primary-button small" id="nextQuestion" disabled>下一题</button>
+            </div>
+          </section>
+          <aside class="mission-panel">
+            <div class="ribbon" id="missionRibbon">任务目标</div>
+            <p id="missionText">判断哪些物品可能使用了 AI，认识 AI 不是魔法，而是能根据资料和规则完成任务的智能工具。</p>
+            <div class="progress-dots" id="progressDots"></div>
+            <div class="reward-box">
+              <strong id="rewardTitle">通关奖励</strong>
+              <span id="rewardText">AI入学徽章 + 星星奖励</span>
+            </div>
+          </aside>
+        </main>
+      </section>
+
+      <section class="screen teacher-screen" data-screen="teacher">
+        <header class="game-header compact">
+          <button class="round-back" data-screen-target="home" aria-label="返回">←</button>
+          <div class="title-stack">
+            <h2 id="teacherTitle">老师模式</h2>
+            <span id="teacherSubtitle">课堂引导、关卡目标与学生观察点</span>
+          </div>
+        </header>
+        <main class="teacher-layout" id="teacherList"></main>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" id="modalBackdrop" hidden>
+      <section class="modal">
+        <button class="modal-close" id="modalClose" onclick="closeModal()" aria-label="关闭">×</button>
+        <h3 id="modalTitle"></h3>
+        <div id="modalBody"></div>
+      </section>
+    </div>
+
+    <script src="level-challenges.js?v=42"></script>
+    <script src="app.js?v=42"></script>
+  </body>
+</html>
